@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swavtek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     SWAVTEK v0.9 — refined dark professional aesthetic
+     ========================================================= */
+
+  :root {
+    /* Surface tiers — three layers of depth */
+    --bg:           #000204;
+    --bg-1:         #02050a;
+    --bg-2:         #050a12;
+    --panel:        #070d18;
+    --panel-2:      #0a1220;
+    --raised:       #0d172a;
+
+    /* Borders */
+    --line:         #0f1822;
+    --line-mid:     #182437;
+    --line-strong:  #233148;
+
+    /* Text */
+    --text:         #f3f6fa;
+    --text-mid:     #c9d2dd;
+    --text-dim:     #8a98b0;
+    --text-faint:   #5f6e85;
+    --text-ghost:   #354256;
+
+    /* Brand color spectrum — blue */
+    --accent:       #0078d4;
+    --accent-bright:#2b9bff;
+    --accent-glow:  #003d6e;
+    --accent-deep:  #005a9e;
+    --accent-pale:  #7cc4f5;
+
+    /* Semantic */
+    --ok:           #10b981;
+    --ok-soft:      rgba(16, 185, 129, 0.12);
+    --warn:         #f59e0b;
+    --warn-soft:    rgba(245, 158, 11, 0.12);
+    --danger:       #ef4444;
+    --danger-soft:  rgba(239, 68, 68, 0.12);
+
+    /* Effects */
+    --shadow-sm:    0 1px 2px rgba(0,0,0,0.3);
+    --shadow-md:    0 4px 16px rgba(0,0,0,0.35);
+    --shadow-lg:    0 12px 40px rgba(0,0,0,0.5);
+    --shadow-glow:  0 0 32px rgba(0, 120, 212, 0.18);
+
+    /* Radius */
+    --r-xs: 3px;
+    --r-sm: 5px;
+    --r-md: 6px;
+    --r-lg: 8px;
+    --r-xl: 10px;
+
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "tnum" on, "cv11" on;
+  }
+
+  /* Atmospheric background: subtle dot grid + radial vignette */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0, 120, 212, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(43, 155, 255, 0.025) 0%, transparent 50%),
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.018) 1px, transparent 0);
+    background-size: 100% 100%, 100% 100%, 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Noise texture overlay for organic feel */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.04 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.5;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    z-index: 1;
+  }
+
+  .app {
+    height: 100vh;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 28px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* =========================================================
+     HEADER
+     ========================================================= */
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0 16px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  header::after {
+    content: '';
+    position: absolute; left: 0; right: 0; bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 10%, rgba(0, 120, 212, 0.3) 50%, transparent 90%);
+  }
+
+  .brand {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    background:
+      linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+    display: grid; place-items: center;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 18px;
+    color: #fff;
+    letter-spacing: -1px;
+    position: relative;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.18),
+      inset 0 -1px 0 rgba(0,0,0,0.2),
+      0 2px 8px rgba(0, 120, 212, 0.35),
+      0 0 0 1px rgba(0, 120, 212, 0.25);
+  }
+  .logo-mark::after {
+    content: '';
+    position: absolute; inset: 1px;
+    border-radius: 8px;
+    background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,255,255,0.18), transparent 70%);
+    pointer-events: none;
+  }
+  .brand-name {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: var(--text);
+    text-transform: lowercase;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .brand-name .v {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-faint);
+    letter-spacing: 0;
+    text-transform: none;
+    padding: 2px 6px;
+    border: 1px solid var(--line-mid);
+    border-radius: 4px;
+    background: var(--bg-1);
+  }
+
+  .header-right {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .status-pill {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 14px;
+    border: 1px solid var(--line-mid);
+    border-radius: 999px;
+    background: var(--bg-1);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-dim);
+    letter-spacing: 0.3px;
+    box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.02);
+  }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.15), 0 0 16px var(--accent);
+    animation: dotPulse 2.5s infinite ease-in-out;
+    flex-shrink: 0;
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.92); }
+  }
+  .status-pill .target {
+    color: var(--accent-bright);
+    font-weight: 700;
+  }
+
+  /* ---- New session button ---- */
+  .new-session-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 13px;
+    border: 1px solid var(--line-mid);
+    border-radius: 999px;
+    background: var(--bg-1);
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.02);
+  }
+  .new-session-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-bright);
+    background: rgba(0, 120, 212, 0.08);
+    transform: translateY(-1px);
+  }
+  .new-session-btn:active { transform: translateY(0); }
+  .new-session-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .new-session-btn svg {
+    width: 12px; height: 12px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.4s ease;
+  }
+  .new-session-btn:hover svg { transform: rotate(-90deg); }
+
+  /* =========================================================
+     SECURITY MODE BANNER
+     ========================================================= */
+  .sec-banner {
+    padding: 10px 0;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .sec-demo { background: rgba(0, 120, 212, 0.12); color: var(--accent-bright); border: 1px solid rgba(0, 120, 212, 0.35); }
+  .sec-readonly { background: var(--ok-soft); color: var(--ok); border: 1px solid rgba(16, 185, 129, 0.35); }
+  .sec-allowlist { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.35); }
+  .sec-text { color: var(--text-dim); font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
+
+  /* =========================================================
+     CONVERSATION PANE
+     ========================================================= */
+  .conversation {
+    overflow-y: auto;
+    padding: 24px 0;
+    scroll-behavior: smooth;
+    position: relative;
+  }
+  .conversation::-webkit-scrollbar { width: 8px; }
+  .conversation::-webkit-scrollbar-track { background: transparent; }
+  .conversation::-webkit-scrollbar-thumb {
+    background: var(--line-mid);
+    border-radius: 4px;
+  }
+  .conversation::-webkit-scrollbar-thumb:hover { background: var(--line-strong); }
+
+  .messages {
+    display: flex; flex-direction: column; gap: 14px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  /* =========================================================
+     WELCOME CARD
+     ========================================================= */
+  .welcome {
+    padding: 36px 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: linear-gradient(180deg, var(--panel) 0%, var(--bg-2) 100%);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .welcome::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent-bright), var(--accent), transparent);
+    opacity: 0.7;
+  }
+  .welcome::after {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(0, 120, 212, 0.12), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .welcome h1 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 30px;
+    letter-spacing: -0.8px;
+    margin-bottom: 8px;
+    line-height: 1.15;
+    background: linear-gradient(180deg, var(--text) 30%, var(--text-mid) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    z-index: 1;
+  }
+  .welcome p {
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    font-size: 14px;
+    max-width: 580px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .prompts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+  .prompt-chip {
+    padding: 14px 16px;
+    border: 1px solid var(--line-mid);
+    border-radius: var(--r-md);
+    background: var(--bg-1);
+    color: var(--text-mid);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .prompt-chip::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0, 120, 212, 0.08), transparent 50%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .prompt-chip:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 120, 212, 0.15);
+  }
+  .prompt-chip:hover::before { opacity: 1; }
+  .prompt-chip:active { transform: translateY(0); }
+
+  /* =========================================================
+     MESSAGES
+     ========================================================= */
+  .msg {
+    padding: 14px 18px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    background: var(--panel);
+    animation: msgIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg-user {
+    background: var(--bg-1);
+    border-left: 3px solid var(--accent-pale);
+  }
+  .msg-agent {
+    background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+    border-left: 3px solid var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+  .msg-tool {
+    background: var(--bg-1);
+    padding: 10px 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    font-weight: 500;
+    border-left: 2px solid var(--line-strong);
+  }
+  .msg-tool .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid var(--warn);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--warn);
+    background: var(--warn-soft);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 10px;
+  }
+  .msg-tool code {
+    color: var(--text);
+    font-weight: 600;
+    background: transparent;
+  }
+  .msg-error {
+    background: var(--danger-soft);
+    border-color: rgba(239, 68, 68, 0.3);
+    border-left: 3px solid var(--danger);
+    color: var(--danger);
+    font-weight: 500;
+  }
+
+  .msg-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-faint);
+    margin-bottom: 6px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .msg-user .msg-meta { color: var(--accent-pale); }
+  .msg-agent .msg-meta { color: var(--accent-bright); }
+  .msg-body {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* =========================================================
+     APPROVAL CARD (inline)
+     ========================================================= */
+  .approval-inline {
+    border: 1px solid var(--warn);
+    border-radius: var(--r-lg);
+    background:
+      linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--panel) 60%);
+    padding: 18px 20px;
+    animation: approvalIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    box-shadow: 0 8px 32px rgba(245, 158, 11, 0.08);
+  }
+  @keyframes approvalIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .approval-inline::before {
+    content: '';
+    position: absolute; top: 0; left: 16px; right: 16px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--warn), transparent);
+  }
+  .approval-inline h3 {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--warn);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+    text-transform: uppercase;
+  }
+  .approval-inline h3::before {
+    content: '';
+    width: 14px; height: 14px;
+    background: var(--warn);
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'><path d='M12 2L1 21h22L12 2zm0 6l7.5 13h-15L12 8zm-1 4v3h2v-3h-2zm0 4v2h2v-2h-2z'/></svg>") no-repeat center;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'><path d='M12 2L1 21h22L12 2zm0 6l7.5 13h-15L12 8zm-1 4v3h2v-3h-2zm0 4v2h2v-2h-2z'/></svg>") no-repeat center;
+  }
+  .approval-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 12px;
+    padding: 7px 0;
+    font-size: 13px;
+    align-items: start;
+  }
+  .approval-label {
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding-top: 4px;
+  }
+  .approval-value {
+    color: var(--text);
+    word-break: break-all;
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+  .approval-value .target-name {
+    color: var(--accent-bright);
+    font-weight: 800;
+    padding: 2px 8px;
+    background: rgba(0, 120, 212, 0.12);
+    border: 1px solid rgba(0, 120, 212, 0.3);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+  }
+  .approval-value pre {
+    background: var(--bg);
+    padding: 10px 12px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    margin-top: 4px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text-mid);
+  }
+  .approval-confirm {
+    margin-top: 14px;
+    padding: 12px;
+    background: rgba(245, 158, 11, 0.06);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: var(--r-md);
+    display: none;
+  }
+  .approval-confirm.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .approval-confirm label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--warn);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .approval-confirm input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--warn);
+    border-radius: var(--r-sm);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 12px;
+    outline: none;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .approval-confirm input:focus {
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+  }
+  .approval-confirm input.error {
+    border-color: var(--danger);
+    animation: shake 0.4s ease;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+  .approval-confirm .hint-text {
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .approval-confirm .hint-text strong { color: var(--accent-bright); font-weight: 700; }
+
+  .approval-actions {
+    display: flex; gap: 10px;
+    margin-top: 16px;
+  }
+  .btn-inline {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line-mid);
+    background: var(--bg-1);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-transform: uppercase;
+  }
+  .btn-inline:hover { transform: translateY(-1px); }
+  .btn-inline-deny { color: var(--text-dim); }
+  .btn-inline-deny:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .btn-inline-approve {
+    background: linear-gradient(180deg, var(--warn) 0%, #d97706 100%);
+    color: #1a1208;
+    border-color: var(--warn);
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
+  }
+  .btn-inline-approve:hover:not(.disabled) {
+    filter: brightness(1.1);
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+  }
+  .btn-inline-approve.disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .approval-inline.decided {
+    opacity: 0.55;
+    border-color: var(--line);
+    background: var(--bg-1);
+    transition: all 0.3s ease;
+  }
+  .approval-inline.decided h3 { color: var(--text-faint); }
+  .approval-inline.decided h3::before { background: var(--text-faint); }
+  .approval-inline.decided .approval-actions { display: none; }
+  .approval-inline.decided::before { display: none; }
+  .approval-decision {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .approval-decision.approved { color: var(--ok); }
+  .approval-decision.denied { color: var(--danger); }
+
+  /* =========================================================
+     FOOTER + INPUT
+     ========================================================= */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 18px 0 24px;
+    position: relative;
+  }
+  footer::before {
+    content: '';
+    position: absolute; left: 0; right: 0; top: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 10%, rgba(0, 120, 212, 0.2) 50%, transparent 90%);
+  }
+
+  .input-wrap {
+    display: flex; gap: 12px;
+    max-width: 920px; margin: 0 auto;
+  }
+  .input-area {
+    flex: 1;
+    background: var(--bg-1);
+    border: 1px solid var(--line-mid);
+    border-radius: var(--r-md);
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.02);
+  }
+  .input-area:focus-within {
+    border-color: var(--accent);
+    box-shadow:
+      0 0 0 3px rgba(0, 120, 212, 0.15),
+      inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .input-area textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    padding: 12px 16px;
+    resize: none;
+    min-height: 44px;
+    max-height: 160px;
+  }
+  .input-area textarea::placeholder {
+    color: var(--text-faint);
+    font-weight: 400;
+  }
+
+  .send-btn {
+    padding: 0 24px;
+    height: 44px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--accent);
+    background: linear-gradient(180deg, var(--accent-bright) 0%, var(--accent) 50%, var(--accent-deep) 100%);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.2),
+      inset 0 -1px 0 rgba(0,0,0,0.15),
+      0 2px 12px rgba(0, 120, 212, 0.35),
+      0 0 0 1px rgba(0, 120, 212, 0.2);
+  }
+  .send-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+    filter: saturate(0.5);
+  }
+  .send-btn:not(:disabled):hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.25),
+      0 6px 20px rgba(0, 120, 212, 0.45),
+      0 0 0 1px rgba(0, 120, 212, 0.3);
+  }
+  .send-btn:not(:disabled):active {
+    transform: translateY(0);
+  }
+
+  .hint {
+    max-width: 920px;
+    margin: 10px auto 0;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-faint);
+    letter-spacing: 0.3px;
+    font-weight: 500;
+  }
+  .hint kbd {
+    display: inline-block;
+    padding: 2px 7px;
+    background: var(--bg-1);
+    border: 1px solid var(--line-mid);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-dim);
+    box-shadow: 0 1px 0 var(--line-mid);
+  }
+
+  /* =========================================================
+     THINKING DOTS
+     ========================================================= */
+  .thinking {
+    display: inline-flex; gap: 5px;
+    padding: 4px 0;
+    align-items: center;
+  }
+  .thinking span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    animation: dotBounce 1.4s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .thinking span:nth-child(2) { animation-delay: 0.16s; }
+  .thinking span:nth-child(3) { animation-delay: 0.32s; }
+  @keyframes dotBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-5px); opacity: 1; }
+  }
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (max-width: 720px) {
+    .app { padding: 0 16px; }
+    .welcome { padding: 24px 20px; }
+    .welcome h1 { font-size: 24px; }
+    .prompts { grid-template-columns: 1fr; }
+    .header-right .status-pill { font-size: 10px; padding: 5px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo-mark">S</div>
+      <div class="brand-name">swavtek <span class="v">v1.0</span></div>
+    </div>
+    <div class="header-right">
+      <button class="new-session-btn" id="new-session-btn" title="Start a fresh session — clears the conversation">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        <span>New session</span>
+      </button>
+      <div class="status-pill">
+        <div class="status-dot" id="status-dot"></div>
+        <span>Target:</span>
+        <span class="target" id="current-target">localhost</span>
+      </div>
+    </div>
+  </header>
+
+  {% if read_only or has_allowlist or is_demo %}
+  <div class="sec-banner">
+    {% if is_demo %}<span class="sec-chip sec-demo">DEMO</span>{% endif %}
+    {% if read_only %}<span class="sec-chip sec-readonly">🔒 READ-ONLY</span>{% endif %}
+    {% if has_allowlist %}<span class="sec-chip sec-allowlist">📋 ALLOWLIST</span>{% endif %}
+    <span class="sec-text">
+      {% if is_demo %}Simulated responses, nothing touches your PC.{% endif %}
+      {% if read_only %}Write actions are blocked in this session.{% endif %}
+      {% if has_allowlist %}Only listed hosts can be targeted.{% endif %}
+    </span>
+  </div>
+  {% endif %}
+
+  <main class="conversation" id="conversation">
+    <div class="messages" id="messages">
+      <div class="welcome" id="welcome">
+        <h1>What can I help you with?</h1>
+        <p>Describe a problem or ask for a check. I'll handle diagnostics automatically and ask before making any changes.</p>
+        <div class="prompts">
+          <button class="prompt-chip" data-prompt="My computer feels slow, take a look">My computer feels slow — take a look</button>
+          <button class="prompt-chip" data-prompt="Show me critical and error events from the last 24 hours">Recent system errors (24h)</button>
+          <button class="prompt-chip" data-prompt="Is BitLocker enabled and are recovery keys backed up?">Check BitLocker status</button>
+          <button class="prompt-chip" data-prompt="Are there any pending Windows updates?">Pending Windows updates</button>
+          <button class="prompt-chip" data-prompt="The printer isn't responding — diagnose it">Printer not responding</button>
+          <button class="prompt-chip" data-prompt="Check disk health, antivirus status, and pending updates">Quick security health check</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="input-wrap">
+      <div class="input-area">
+        <textarea id="input" placeholder="Describe the issue, ask a question, or paste a ticket..." rows="1"></textarea>
+      </div>
+      <button class="send-btn" id="send-btn">Send</button>
+    </div>
+    <div class="hint">
+      <kbd>Enter</kbd> to send · <kbd>Shift</kbd>+<kbd>Enter</kbd> for newline · Write actions appear inline with Approve/Deny buttons
+    </div>
+  </footer>
+</div>
+
+<script>
+let sessionId = null;
+let waitingForResponse = false;
+let sessionReady = false;
+let safetyTimer = null;
+let eventSource = null;
+const SAFETY_TIMEOUT_MS = 10 * 60 * 1000;
+const conversation = document.getElementById('conversation');
+const messages = document.getElementById('messages');
+let welcome = document.getElementById('welcome');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send-btn');
+const statusDot = document.getElementById('status-dot');
+const targetLabel = document.getElementById('current-target');
+let currentApprovalCard = null;
+
+function resetWaitingState() {
+  waitingForResponse = false;
+  sendBtn.disabled = false;
+  sendBtn.textContent = 'Send';
+  if (safetyTimer) { clearTimeout(safetyTimer); safetyTimer = null; }
+}
+
+function armSafetyTimer() {
+  if (safetyTimer) clearTimeout(safetyTimer);
+  safetyTimer = setTimeout(function() {
+    if (waitingForResponse) {
+      addMessage('error', 'Response taking longer than expected. Send button re-enabled — try again if needed.');
+      resetWaitingState();
+    }
+  }, SAFETY_TIMEOUT_MS);
+}
+
+function setConnecting() {
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Connecting…';
+  targetLabel.textContent = 'connecting…';
+  statusDot.style.background = 'var(--warn)';
+  statusDot.style.boxShadow = '0 0 0 3px rgba(245, 158, 11, 0.15), 0 0 16px var(--warn)';
+}
+
+function setReady() {
+  sessionReady = true;
+  sendBtn.disabled = false;
+  sendBtn.textContent = 'Send';
+  statusDot.style.background = 'var(--accent)';
+  statusDot.style.boxShadow = '0 0 0 3px rgba(0, 120, 212, 0.15), 0 0 16px var(--accent)';
+}
+
+function setError(msg) {
+  statusDot.style.background = 'var(--danger)';
+  statusDot.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.15), 0 0 16px var(--danger)';
+  targetLabel.textContent = 'error';
+  addMessage('error', msg);
+}
+
+async function startSession() {
+  setConnecting();
+  try {
+    const res = await fetch('/api/start_session', { method: 'POST' });
+    if (!res.ok) throw new Error('Server returned ' + res.status);
+    const data = await res.json();
+    sessionId = data.session_id;
+    targetLabel.textContent = data.target;
+    openEventStream();
+    setTimeout(setReady, 400);
+  } catch (err) {
+    setError('Could not start session: ' + err.message + '. Make sure the Python server is running and refresh this page.');
+  }
+}
+
+function openEventStream() {
+  if (eventSource) {
+    try { eventSource.close(); } catch (e) {}
+  }
+  eventSource = new EventSource('/api/events/' + sessionId);
+  eventSource.onmessage = function(e) {
+    try {
+      const evt = JSON.parse(e.data);
+      handleEvent(evt);
+    } catch (err) {
+      console.error('Bad event data:', e.data, err);
+    }
+  };
+  eventSource.onerror = function() {
+    console.warn('EventSource error; browser will reconnect.');
+  };
+}
+
+function handleEvent(evt) {
+  if (evt.type === 'connected') return;
+
+  if (evt.type === 'session_expired') {
+    if (eventSource) {
+      try { eventSource.close(); } catch (e) {}
+      eventSource = null;
+    }
+    sessionReady = false;
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Session expired';
+    statusDot.style.background = 'var(--danger)';
+    statusDot.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.15), 0 0 16px var(--danger)';
+    addMessage('error', 'Session expired (idle too long, or evicted). Refresh the page to start fresh.');
+    resetWaitingState();
+    return;
+  }
+
+  if (welcome && welcome.parentNode) {
+    welcome.remove();
+  }
+
+  switch (evt.type) {
+    case 'user_message':
+      addMessage('user', evt.text);
+      break;
+    case 'agent_message':
+      addMessage('agent', evt.text);
+      break;
+    case 'tool_call':
+      addToolCall(evt.tool, evt.target, evt.input);
+      if (evt.target) targetLabel.textContent = evt.target;
+      break;
+    case 'tool_result':
+      break;
+    case 'approval_request':
+      showApproval(evt.data);
+      break;
+    case 'approval_timeout':
+      addMessage('error', 'Approval timed out (5 minutes). Action declined.');
+      break;
+    case 'turn_complete':
+      if (evt.target) targetLabel.textContent = evt.target;
+      resetWaitingState();
+      break;
+    case 'error':
+      addMessage('error', 'Error: ' + evt.message);
+      resetWaitingState();
+      break;
+  }
+  conversation.scrollTop = conversation.scrollHeight;
+}
+
+function addMessage(role, text) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + (
+    role === 'user'  ? 'msg-user' :
+    role === 'agent' ? 'msg-agent' :
+    role === 'error' ? 'msg-error' : 'msg-tool'
+  );
+  const meta = document.createElement('div');
+  meta.className = 'msg-meta';
+  meta.textContent = role === 'user' ? 'YOU' : role === 'agent' ? 'AGENT' : 'NOTICE';
+  const body = document.createElement('div');
+  body.className = 'msg-body';
+  body.textContent = text;
+  div.appendChild(meta);
+  div.appendChild(body);
+  messages.appendChild(div);
+}
+
+function addToolCall(tool, target, args) {
+  const div = document.createElement('div');
+  div.className = 'msg msg-tool';
+  const argsStr = args && Object.keys(args).length ? ' ' + JSON.stringify(args) : '';
+  div.innerHTML = '<span class="tag">tool</span><code>' + escapeHtml(tool) + '</code> on <code>' + escapeHtml(target) + '</code>' + escapeHtml(argsStr);
+  messages.appendChild(div);
+}
+
+function escapeHtml(s) {
+  if (s === undefined || s === null) return '';
+  return String(s).replace(/[&<>"]/g, function(c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  });
+}
+
+function showApproval(data) {
+  const card = document.createElement('div');
+  card.className = 'approval-inline';
+
+  const argsStr = (data.tool_input && Object.keys(data.tool_input).length)
+    ? JSON.stringify(data.tool_input, null, 2)
+    : '(none)';
+
+  const targetEsc = escapeHtml(data.target);
+  const needsConfirm = !!data.requires_confirmation;
+
+  card.innerHTML =
+    '<h3>Approval needed' + (needsConfirm ? ' · high-impact' : '') + '</h3>' +
+    '<div class="approval-row"><div class="approval-label">Target</div>' +
+      '<div class="approval-value"><span class="target-name">' + targetEsc + '</span></div></div>' +
+    '<div class="approval-row"><div class="approval-label">Action</div>' +
+      '<div class="approval-value">' + escapeHtml(data.tool_name) + '</div></div>' +
+    '<div class="approval-row"><div class="approval-label">Arguments</div>' +
+      '<div class="approval-value"><pre>' + escapeHtml(argsStr) + '</pre></div></div>' +
+    (needsConfirm ?
+      '<div class="approval-confirm active">' +
+        '<label>Type the target hostname to confirm</label>' +
+        '<input type="text" autocomplete="off" spellcheck="false" placeholder="' + targetEsc + '" />' +
+        '<div class="hint-text">Expected: <strong>' + targetEsc + '</strong> (case-insensitive)</div>' +
+      '</div>'
+      : ''
+    ) +
+    '<div class="approval-actions">' +
+      '<button class="btn-inline btn-inline-deny" data-action="deny">Deny</button>' +
+      '<button class="btn-inline btn-inline-approve' + (needsConfirm ? ' disabled' : '') + '" data-action="approve">Approve &amp; run</button>' +
+    '</div>';
+
+  const approveBtn = card.querySelector('[data-action="approve"]');
+  const denyBtn = card.querySelector('[data-action="deny"]');
+
+  if (needsConfirm) {
+    const confirmInput = card.querySelector('.approval-confirm input');
+    confirmInput.addEventListener('input', function() {
+      const matches = confirmInput.value.trim().toLowerCase() === data.target.toLowerCase();
+      if (matches) {
+        approveBtn.classList.remove('disabled');
+        confirmInput.classList.remove('error');
+      } else {
+        approveBtn.classList.add('disabled');
+      }
+    });
+    confirmInput.focus();
+  }
+
+  approveBtn.addEventListener('click', function() {
+    if (approveBtn.classList.contains('disabled')) return;
+    const confirmInput = card.querySelector('.approval-confirm input');
+    const confirmation = confirmInput ? confirmInput.value : '';
+    decideApproval(card, true, confirmation);
+  });
+  denyBtn.addEventListener('click', function() {
+    decideApproval(card, false, '');
+  });
+
+  messages.appendChild(card);
+  currentApprovalCard = card;
+  conversation.scrollTop = conversation.scrollHeight;
+}
+
+async function decideApproval(card, approve, confirmation) {
+  try {
+    const res = await fetch('/api/approve', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        session_id: sessionId,
+        approve: approve,
+        confirmation: confirmation || '',
+      }),
+    });
+    if (res.status === 401) {
+      addMessage('error', 'Your session has expired. Refresh the page to start a new one.');
+      return;
+    }
+    if (!res.ok) {
+      const body = await res.json().catch(function() { return {}; });
+      if (body && body.error === 'confirmation_mismatch') {
+        const confirmInput = card.querySelector('.approval-confirm input');
+        if (confirmInput) {
+          confirmInput.classList.add('error');
+          confirmInput.focus();
+          confirmInput.select();
+        }
+        return;
+      }
+      addMessage('error', 'Approval failed: ' + (body.error || ('HTTP ' + res.status)));
+      return;
+    }
+    card.classList.add('decided');
+    const decisionEl = document.createElement('div');
+    decisionEl.className = 'approval-decision ' + (approve ? 'approved' : 'denied');
+    decisionEl.textContent = approve ? '✓ Approved' : '✗ Denied';
+    card.appendChild(decisionEl);
+    currentApprovalCard = null;
+  } catch (err) {
+    addMessage('error', 'Could not send approval: ' + err.message);
+  }
+}
+
+async function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+  if (!sessionReady || !sessionId) {
+    addMessage('error', 'Still connecting to the server. Please wait a moment and try again.');
+    return;
+  }
+  if (waitingForResponse) {
+    addMessage('error', 'Already processing your previous message. One at a time.');
+    return;
+  }
+  input.value = '';
+  autoresize();
+  waitingForResponse = true;
+  sendBtn.disabled = true;
+  sendBtn.innerHTML = '<span class="thinking"><span></span><span></span><span></span></span>';
+  armSafetyTimer();
+  try {
+    const res = await fetch('/api/send', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ session_id: sessionId, message: text }),
+    });
+    if (res.status === 401) {
+      addMessage('error', 'Your session expired (30 min idle). Refresh the page to start a new session.');
+      resetWaitingState();
+      return;
+    }
+    if (!res.ok) throw new Error('Server returned ' + res.status);
+  } catch (err) {
+    addMessage('error', 'Send failed: ' + err.message);
+    resetWaitingState();
+  }
+}
+
+sendBtn.addEventListener('click', sendMessage);
+input.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
+document.querySelectorAll('.prompt-chip').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    if (!sessionReady) {
+      addMessage('error', 'Still connecting — wait one second and try again.');
+      return;
+    }
+    input.value = btn.dataset.prompt;
+    sendMessage();
+  });
+});
+
+function autoresize() {
+  input.style.height = 'auto';
+  input.style.height = Math.min(input.scrollHeight, 160) + 'px';
+}
+input.addEventListener('input', autoresize);
+
+// --- New session: fully reset client state and start a fresh server session ---
+// Capture the welcome HTML before any conversation removes it from the DOM
+const welcomeHtmlSnapshot = welcome ? welcome.outerHTML : '';
+const newSessionBtn = document.getElementById('new-session-btn');
+
+function wireChipsAgain() {
+  // The welcome card we just re-injected has fresh chip nodes — bind them
+  document.querySelectorAll('.prompt-chip').forEach(function(btn) {
+    if (btn.dataset.bound === '1') return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', function() {
+      if (!sessionReady) {
+        addMessage('error', 'Still connecting — wait one second and try again.');
+        return;
+      }
+      input.value = btn.dataset.prompt;
+      sendMessage();
+    });
+  });
+}
+
+async function newSession() {
+  // Close the existing event stream cleanly
+  if (eventSource) {
+    try { eventSource.close(); } catch (e) {}
+    eventSource = null;
+  }
+  // Reset all client state
+  sessionId = null;
+  sessionReady = false;
+  resetWaitingState();
+  currentApprovalCard = null;
+
+  // Clear the messages pane and put the welcome card back
+  messages.innerHTML = welcomeHtmlSnapshot;
+  // Re-grab the new welcome element ref (the old one was detached)
+  welcome = document.getElementById('welcome');
+  // Rebind chip handlers (the new elements are fresh)
+  wireChipsAgain();
+
+  // Reset target label
+  targetLabel.textContent = 'localhost';
+
+  // Disable the button while we're spinning up
+  if (newSessionBtn) newSessionBtn.disabled = true;
+  try {
+    await startSession();
+  } finally {
+    if (newSessionBtn) newSessionBtn.disabled = false;
+  }
+  input.focus();
+}
+
+if (newSessionBtn) {
+  newSessionBtn.addEventListener('click', newSession);
+}
+
+startSession();
+input.focus();
+</script>
+</body>
+</html>

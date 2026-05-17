@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Secrets — NEVER commit these
+.env
+.env.*
+*.key
+*.pem
+allowed_hosts.txt
+api_key.txt
+config.local.*
+
+# OS
+*.tmp
+*.log
+desktop.ini
+
+# Output / build
+dist/
+build/
+*.zip
+
+# Anthropic SDK cache (just in case)
+.anthropic/

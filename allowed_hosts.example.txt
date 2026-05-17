@@ -1,0 +1,13 @@
+# Swavtek hostname allowlist
+# ---------------------------
+# Rename this file to `allowed_hosts.txt` to activate the allowlist.
+# When active, only listed hosts can be targeted. localhost is always allowed.
+#
+# Format: one hostname (or IP) per line.
+# Lines starting with # are comments.
+# Empty lines are ignored.
+
+# Examples — replace with your real machines:
+# ACCTG-WS-04
+# RECEPTION-PC
+# 192.168.1.50
